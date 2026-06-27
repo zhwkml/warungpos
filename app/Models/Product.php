@@ -9,8 +9,7 @@ class Product extends Model
     protected $fillable = [
         'category_id',
         'name',
-        'price',
-        'stock'
+        'price'
     ];
 
     public function category()

@@ -33,9 +33,13 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-            Product::create($request->all());
+        Product::create([
+        'category_id' => $request->category_id,
+        'name' => $request->name,
+        'price' => $request->price
+        ]);
 
-            return redirect('/products');
+        return redirect('/products');
     }
 
     /**
@@ -51,7 +55,12 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        //
+        $categories = Category::all();
+
+    return view('products.edit', compact(
+        'product',
+        'categories'
+    ));
     }
 
     /**
@@ -59,7 +68,13 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        //
+        $product->update([
+        'name' => $request->name,
+        'category_id' => $request->category_id,
+        'price' => $request->price
+    ]);
+
+    return redirect('/products');
     }
 
     /**
@@ -67,6 +82,8 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        $product->delete();
+
+    return redirect('/products');
     }
 }

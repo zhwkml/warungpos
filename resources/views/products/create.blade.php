@@ -1,3 +1,7 @@
+@extends('layouts.app')
+
+@section('content')
+
 <h1>Tambah Produk</h1>
 
 <form action="/products" method="POST">
@@ -25,13 +29,8 @@
 
     <br><br>
 
-    <input type="number"
-           name="stock"
-           placeholder="Stok">
-
-    <br><br>
-
     <button type="submit">
         Simpan
     </button>
 </form>
+@endsection

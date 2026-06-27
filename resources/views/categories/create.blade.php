@@ -1,3 +1,7 @@
+@extends('layouts.app')
+
+@section('content')
+
 <h1>Tambah Kategori</h1>
 
 <form action="/categories" method="POST">
@@ -12,3 +16,4 @@
         Simpan
     </button>
 </form>
+@endsection
